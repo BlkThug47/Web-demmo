@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CT Bolts</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f4f4;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background: linear-gradient(135deg, #FF8C00, #FFA500);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            position: relative;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 2.5em;
+        }
+        .lang-selector {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            cursor: pointer;
+            font-size: 1.5em;
+        }
+        .lang-dropdown {
+            display: none;
+            position: absolute;
+            top: 60px;
+            right: 20px;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+        .lang-dropdown ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        .lang-dropdown li {
+            padding: 10px 20px;
+            cursor: pointer;
+            border-bottom: 1px solid #eee;
+        }
+        .lang-dropdown li:hover {
+            background-color: #f9f9f9;
+        }
+        .lang-dropdown li:last-child {
+            border-bottom: none;
+        }
+        .intro {
+            margin: 40px 20px;
+            text-align: center;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .intro h2 {
+            color: #FF8C00;
+            font-size: 2em;
+        }
+        .gallery {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 40px 20px;
+        }
+        .gallery h2 {
+            width: 100%;
+            text-align: center;
+            color: #FF8C00;
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+        .gallery img {
+            width: 250px;
+            height: 200px;
+            margin: 15px;
+            border: 5px solid #A9A9A9;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            object-fit: cover;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .gallery img:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(233, 126, 4, 0.918);
+        }
+        .location {
+            margin: 40px 20px;
+            text-align: center;
+        }
+        .location h2 {
+            color: #FF8C00;
+            font-size: 2em;
+        }
+        .location a {
+            color: #333;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.2em;
+            border-bottom: 2px solid #FF8C00;
+            padding-bottom: 5px;
+        }
+        .location a:hover {
+            color: #FF8C00;
+        }
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+        .contact-info {
+            margin-bottom: 15px;
+        }
+        .social-links a {
+            color: #FF8C00;
+            text-decoration: none;
+            margin: 0 10px;
+            font-weight: bold;
+        }
+        .social-links a:hover {
+            text-decoration: underline;
+        }
+        .reviews {
+            margin: 40px 20px;
+            text-align: center;
+        }
+        .reviews h2 {
+            color: #FF8C00;
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+        .review-grid {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .review {
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 20px;
+            width: 300px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .review:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(228, 138, 3, 0.918);
+        }
+        .review p {
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+        .review cite {
+            font-weight: bold;
+            color: #FF8C00;
+        }
+        .video {
+            margin: 40px 20px;
+            text-align: center;
+        }
+        .video h2 {
+            color: #FF8C00;
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 aspect ratio */
+            height: 0;
+            overflow: hidden;
+            max-width: 560px;
+            margin: 0 auto;
+        }
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 5px solid #A9A9A9;
+            border-radius: 10px;
+        }
+        /* Lightbox / Gallery Modal */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0,0,0,0.7);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+            z-index: 2000;
+        }
+        .lightbox.open {
+            opacity: 1;
+            visibility: visible;
+        }
+        .lightbox-content {
+            max-width: 90%;
+            max-height: 80%;
+            background: #fff;
+            padding: 10px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            transform: translateY(10px) scale(0.98);
+            transition: transform 0.25s ease;
+        }
+        .lightbox.open .lightbox-content {
+            transform: translateY(0) scale(1);
+        }
+        .lightbox img {
+            display: block;
+            max-width: 100%;
+            max-height: 70vh;
+            border-radius: 6px;
+        }
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: white;
+            font-size: 1.6rem;
+            cursor: pointer;
+            background: rgba(0,0,0,0.4);
+            padding: 6px 10px;
+            border-radius: 6px;
+        }
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+            user-select: none;
+            background: rgba(0,0,0,0.35);
+            padding: 6px 10px;
+            border-radius: 6px;
+        }
+        .lightbox-prev { left: 20px; }
+        .lightbox-next { right: 20px; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>CT Bolt and Nut</h1>
+        <div class="lang-selector" onclick="toggleLangDropdown()">🌐</div>
+        <div class="lang-dropdown" id="langDropdown">
+            <ul>
+                <li onclick="setLanguage('en')">English</li>
+                <li onclick="setLanguage('es')">Español</li>
+                <li onclick="setLanguage('fr')">Français</li>
+                <li onclick="setLanguage('de')">Deutsch</li>
+                <li onclick="setLanguage('zh')">中文</li>
+            </ul>
+        </div>
+    </header>
+    <section class="intro">
+        <h2>About Us</h2>
+        <p>CT Bolt and Nut is your premier destination for all hardware needs. Whether you're a DIY enthusiast, a professional tradesperson, or just fixing up your home, we offer a wide range of tools, materials, and expert advice to help you tackle any project with confidence.</p>
+    </section>
+    <section class="gallery">
+        <h2>Featured Products and Staff</h2>
+        <img class="thumbnail" data-index="0" src="images/IMG-20260121-WA0013.jpg" alt="Blots" onclick="openGallery(0)">
+        <img class="thumbnail" data-index="1" src="images/IMG-20260121-WA0008.jpg" alt="Screws" onclick="openGallery(1)">
+        <img class="thumbnail" data-index="2" src="images/IMG-20260121-WA0004.jpg" alt="Nails" onclick="openGallery(2)">
+        <img class="thumbnail" data-index="3" src="images/IMG-20260121-WA0014.jpg" alt="Screws" onclick="openGallery(3)">
+        <img class="thumbnail" data-index="4" src="images/IMG-20260121-WA0010.jpg" alt="Nuts" onclick="openGallery(4)">
+    </section>
+    <section class="video">
+        <h2>Watch Our Store Tour</h2>
+        <div class="video-container">
+            <iframe width="560" height="315" src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+    </section>
+    <section class="location">
+        <h2>Find Us</h2>
+        <p><a href="https://www.google.com/maps/place/">29 Fabriek Street, Eureka Estate, Elsieriver</a></p>
+    </section>
+    <section class="reviews">
+        <h2>Customer Reviews</h2>
+        <div class="review-grid">
+            <div class="review">
+                <p>"Excellent selection of tools and friendly staff. Highly recommend!"</p>
+                <cite>- John Doe</cite>
+            </div>
+            <div class="review">
+                <p>"Found everything I needed for my home renovation project. Great prices!"</p>
+                <cite>- Jane Smith</cite>
+            </div>
+            <div class="review">
+                <p>"Knowledgeable employees who helped me choose the right hardware. Will shop here again."</p>
+                <cite>- Bob Johnson</cite>
+            </div>
+        </div>
+    </section>
+    <!-- Lightbox modal -->
+    <div id="lightbox" class="lightbox" aria-hidden="true">
+        <div class="lightbox-close" id="lightboxClose" title="Close">✕</div>
+        <div class="lightbox-nav lightbox-prev" id="lightboxPrev" title="Previous">❮</div>
+        <div class="lightbox-nav lightbox-next" id="lightboxNext" title="Next">❯</div>
+        <div class="lightbox-content" role="dialog" aria-modal="true">
+            <img id="lightboxImage" src="" alt="">
+            <div id="lightboxCaption" style="text-align:center; margin-top:8px; color:#333;"></div>
+        </div>
+    </div>
+    <footer>
+        <div class="contact-info">
+            <p><strong>Phone:</strong> +27 065 913 8522</p>
+            <p><strong>Follow Us:</strong></p>
+            <div class="social-links">
+                <a href="#" target="_blank">Facebook</a> |
+                <a href="#" target="_blank">Twitter</a> |
+                <a href="#" target="_blank">Instagram</a> |
+                <a href="#" target="_blank">TikTok</a>
+            </div>
+        </div>
+        <p>&copy; 2026 CT Bolt and Nut Store. All rights reserved.</p>
+    </footer>
+    <script>
+        /* Language dropdown */
+        function toggleLangDropdown() {
+            const dropdown = document.getElementById('langDropdown');
+            dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
+        }
+
+        function setLanguage(lang) {
+            alert('Language switched to: ' + lang + '. (Note: Full translation not implemented yet.)');
+            document.getElementById('langDropdown').style.display = 'none';
+            // For full support, integrate an i18n library and translated text resources.
+        }
+
+        // Close language dropdown if clicked outside
+        window.addEventListener('click', function(event) {
+            if (!event.target.matches('.lang-selector')) {
+                const dropdown = document.getElementById('langDropdown');
+                if (dropdown && dropdown.style.display === 'block') dropdown.style.display = 'none';
+            }
+        });
+
+        /* Gallery / Lightbox script */
+        (function() {
+            let currentIndex = 0;
+            let images = [];
+
+            function initGallery() {
+                const thumbs = Array.from(document.querySelectorAll('.gallery img.thumbnail'));
+                images = thumbs.map(t => t.src);
+                thumbs.forEach((t, i) => t.setAttribute('data-index', i));
+                // Expose openGallery globally for inline onclick handlers
+                window.openGallery = function(idx) {
+                    currentIndex = Number(idx) || 0;
+                    openLightbox();
+                    showImage(currentIndex);
+                }
+            }
+
+            function openLightbox() {
+                const lb = document.getElementById('lightbox');
+                if (!lb) return;
+                lb.classList.add('open');
+                lb.setAttribute('aria-hidden', 'false');
+                // trap focus could be added here
+            }
+
+            function closeLightbox() {
+                const lb = document.getElementById('lightbox');
+                if (!lb) return;
+                lb.classList.remove('open');
+                lb.setAttribute('aria-hidden', 'true');
+            }
+
+            function showImage(idx) {
+                const img = document.getElementById('lightboxImage');
+                const caption = document.getElementById('lightboxCaption');
+                if (!img) return;
+                if (idx < 0) idx = images.length - 1;
+                if (idx >= images.length) idx = 0;
+                currentIndex = idx;
+                img.src = images[currentIndex];
+                const thumbs = document.querySelectorAll('.gallery img.thumbnail');
+                caption.textContent = (thumbs[currentIndex] && thumbs[currentIndex].alt) ? thumbs[currentIndex].alt : '';
+            }
+
+            function showNext() { showImage(currentIndex + 1); }
+            function showPrev() { showImage(currentIndex - 1); }
+
+            document.addEventListener('DOMContentLoaded', function() {
+                initGallery();
+                // wire up controls
+                const closeBtn = document.getElementById('lightboxClose');
+                const nextBtn = document.getElementById('lightboxNext');
+                const prevBtn = document.getElementById('lightboxPrev');
+                const lb = document.getElementById('lightbox');
+                if (closeBtn) closeBtn.addEventListener('click', closeLightbox);
+                if (nextBtn) nextBtn.addEventListener('click', showNext);
+                if (prevBtn) prevBtn.addEventListener('click', showPrev);
+                if (lb) {
+                    lb.addEventListener('click', function(e) {
+                        if (e.target === lb) closeLightbox();
+                    });
+                }
+                // keyboard support
+                document.addEventListener('keydown', function(e) {
+                    if (!document.getElementById('lightbox').classList.contains('open')) return;
+                    if (e.key === 'Escape') closeLightbox();
+                    if (e.key === 'ArrowRight') showNext();
+                    if (e.key === 'ArrowLeft') showPrev();
+                });
+            });
+        })();
+    </script>
+</body>
+</html>
